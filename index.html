@@ -42,9 +42,9 @@ img.photo{width:100%;max-width:240px;margin:0 auto;object-fit:contain;border:1px
 /* ===== CONFIGURACION: cambia solo esto ===== */
 const CFG = {
   // IDs de YouTube (lo que va despues de v=). start/end en segundos (opcional).
-  schindler: { id: 'ueWVV_GnRIA', start: 45, end: 55 },                 // Perlman, Schindler's List, 4:59 (KlezmorimI)
-  crackovia: { id: 'VBZyHDUCZp4', start: 85, end: 95 },                  // 3CatHumor, "Carles Puyol canta Mou, res!", 4:41
-  lewandowski: { id: 'jSp0HPdj7vk', start: 9, end: 19 },                // FC Barcelona, 1er gol de Lewandowski, resumen 6-0 Pumas
+  schindler: { src: 'video/pista1.mp4' },
+  crackovia: { src: 'video/pista2.mp4' },
+  lewandowski: { src: 'video/pista4.mp4' },
   foto: 'img/abrigo.png',
   salida: '2027-02-11T06:00:00+01:00',               // FR3049 jueves 11 feb, 06:00 (hora de Barcelona)
 };
@@ -54,12 +54,9 @@ const app = document.getElementById('app');
 const n = parseInt(new URLSearchParams(location.search).get('c'), 10);
 const dots = k => `<div class="dots">${[1,2,3,4].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;
 const head = (k, t) => { document.title = t; return `${dots(k)}<div class="kicker">Pista ${k} de 4</div>`; };
-const yt = ({id,start,end}) => {
-  if(!id) return `<div class="pending">Clip pendent de posar.</div>`;
-  const q = new URLSearchParams({rel:0,modestbranding:1,playsinline:1});
-  if(start) q.set('start',start); if(end) q.set('end',end);
-  return `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
-};
+const yt = ({src}) => src
+  ? `<div class="frame"><video src="${src}" controls playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video></div>`
+  : `<div class="pending">Clip pendent de posar.</div>`;
 
 const pages = {
   1: () => `${head(1,'Pista 1')}<h1>Dóna-li al play.</h1>${yt(CFG.schindler)}<p>Escolta-ho amb calma.</p>`,
