@@ -85,7 +85,8 @@ const pages = {
   }
 };
 
-app.innerHTML = pages[n] ? pages[n]() : `<div class="kicker">Escaneja una caixa</div><h1>Aquí encara no hi ha res.</h1>`;
+app.innerHTML = pages[n] ? pages[n]() : `<div class="kicker">Escaneja una caixa</div><h1>Aquí encara no hi ha res.</h1>
+<p style="margin-top:12px">${[['1','Pista 1'],['2','Pista 2'],['3','Pista 3'],['4','Pista 4'],['5','Bitllet']].map(([c,t])=>`<a href="?c=${c}" style="color:var(--ink);margin-right:14px">${t}</a>`).join('')}</p>`;
 </script>
 </body>
 </html>
