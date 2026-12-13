@@ -61,11 +61,12 @@ const pages = {
   1: () => `${head(1,'Pista 1')}<h1>Dóna-li al play.</h1>${yt(CFG.schindler)}<p>Escolta-ho amb calma.</p>`,
   2: () => `${head(2,'Pista 2')}<h1>Això et sona.</h1>${yt(CFG.crackovia)}`,
   3: () => `${head(3,'Pista 3')}<h1>Abriga't.</h1><img class="photo" src="${CFG.foto}" alt="Granota d'esquí negra"><p>Farà molt de fred.</p>`,
-  4: () => `${head(4,'Pista 4')}<h1>Un davanter.</h1>${yt(CFG.lewandowski)}`
+  4: () => `${head(4,'Pista 4')}<h1>Un davanter.</h1>${yt(CFG.lewandowski)}`,
+  5: () => { document.title = ''; return `<div class="frame"><video src="video/reveal.mp4" controls autoplay muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video></div>`; }
 };
 
 app.innerHTML = pages[n] ? pages[n]() : `<div class="kicker">Escaneja una caixa</div><h1>Aquí encara no hi ha res.</h1>
-<p style="margin-top:12px">${[['1','Pista 1'],['2','Pista 2'],['3','Pista 3'],['4','Pista 4']].map(([c,t])=>`<a href="?c=${c}" style="color:var(--ink);margin-right:14px">${t}</a>`).join('')}</p>`;
+<p style="margin-top:12px">${[['1','Pista 1'],['2','Pista 2'],['3','Pista 3'],['4','Pista 4'],['5','Final']].map(([c,t])=>`<a href="?c=${c}" style="color:var(--ink);margin-right:14px">${t}</a>`).join('')}</p>`;
 </script>
 </body>
 </html>
