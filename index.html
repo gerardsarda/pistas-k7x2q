@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="ca">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -55,37 +55,37 @@ const n = parseInt(new URLSearchParams(location.search).get('c'), 10);
 const dots = k => `<div class="dots">${[1,2,3,4].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}</div>`;
 const head = (k, t) => { document.title = t; return `${dots(k)}<div class="kicker">Pista ${k} de 4</div>`; };
 const yt = ({id,start,end}) => {
-  if(!id) return `<div class="pending">Clip pendiente de poner.</div>`;
+  if(!id) return `<div class="pending">Clip pendent de posar.</div>`;
   const q = new URLSearchParams({rel:0,modestbranding:1,playsinline:1});
   if(start) q.set('start',start); if(end) q.set('end',end);
   return `<div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${id}?${q}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
 };
 
 const pages = {
-  1: () => `${head(1,'Pista 1')}<h1>Dale al play.</h1>${yt(CFG.schindler)}<p>Escucha con calma.</p>`,
-  2: () => `${head(2,'Pista 2')}<h1>Esto te suena.</h1>${yt(CFG.crackovia)}`,
-  3: () => `${head(3,'Pista 3')}<h1>Abrígate.</h1><img class="photo" src="${CFG.foto}" alt="Mono de esquí negro"><p>Va a hacer mucho frío.</p>`,
-  4: () => `${head(4,'Pista 4')}<h1>Un delantero.</h1>${yt(CFG.lewandowski)}`,
+  1: () => `${head(1,'Pista 1')}<h1>Dóna-li al play.</h1>${yt(CFG.schindler)}<p>Escolta-ho amb calma.</p>`,
+  2: () => `${head(2,'Pista 2')}<h1>Això et sona.</h1>${yt(CFG.crackovia)}`,
+  3: () => `${head(3,'Pista 3')}<h1>Abriga't.</h1><img class="photo" src="${CFG.foto}" alt="Granota d'esquí negra"><p>Farà molt de fred.</p>`,
+  4: () => `${head(4,'Pista 4')}<h1>Un davanter.</h1>${yt(CFG.lewandowski)}`,
   5: () => {
-    document.title = 'Tu billete';
+    document.title = 'El teu bitllet';
     const t = new Date(CFG.salida).getTime();
     setInterval(()=>{
       const d = Math.max(0, t - Date.now()), s = Math.floor(d/1000);
       const v = [Math.floor(s/86400), Math.floor(s%86400/3600), Math.floor(s%3600/60), s%60];
       document.querySelectorAll('.count b').forEach((e,i)=>e.textContent = String(v[i]).padStart(2,'0'));
     },1000);
-    return `<div class="kicker">Tu billete</div>
-<h1>Cracovia.</h1>
+    return `<div class="kicker">El teu bitllet</div>
+<h1>Cracòvia.</h1>
 <div class="ticket">
-  <div class="route"><div><b>BCN</b><small>BARCELONA<br>06:00</small></div><span class="arrow">&rarr;</span><div style="text-align:right"><b>KRK</b><small>CRACOVIA<br>08:55</small></div></div>
-  <div class="meta"><span>Vuelo <b>FR3049</b></span><span>Jueves <b>11 feb 2027</b></span></div>
+  <div class="route"><div><b>BCN</b><small>BARCELONA<br>06:00</small></div><span class="arrow">&rarr;</span><div style="text-align:right"><b>KRK</b><small>CRACÒVIA<br>08:55</small></div></div>
+  <div class="meta"><span>Vol <b>FR3049</b></span><span>Dijous <b>11 febr. 2027</b></span></div>
 </div>
-<div class="count"><div><b>00</b><span>días</span></div><div><b>00</b><span>horas</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
-<p>Hasta el sábado 13. Haz la maleta.</p>`;
+<div class="count"><div><b>00</b><span>dies</span></div><div><b>00</b><span>hores</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
+<p>Fins dissabte 13. Fes la maleta.</p>`;
   }
 };
 
-app.innerHTML = pages[n] ? pages[n]() : `<div class="kicker">Escanea una caja</div><h1>Aquí no hay nada todavía.</h1>`;
+app.innerHTML = pages[n] ? pages[n]() : `<div class="kicker">Escaneja una caixa</div><h1>Aquí encara no hi ha res.</h1>`;
 </script>
 </body>
 </html>
