@@ -65,20 +65,8 @@ const pages = {
   4: () => `${head(4,'Pista 4')}<h1>Un davanter.</h1>${yt(CFG.lewandowski)}`,
   5: () => {
     document.title = 'El teu bitllet';
-    const t = new Date(CFG.salida).getTime();
-    setInterval(()=>{
-      const d = Math.max(0, t - Date.now()), s = Math.floor(d/1000);
-      const v = [Math.floor(s/86400), Math.floor(s%86400/3600), Math.floor(s%3600/60), s%60];
-      document.querySelectorAll('.count b').forEach((e,i)=>e.textContent = String(v[i]).padStart(2,'0'));
-    },1000);
-    return `<div class="kicker">El teu bitllet</div>
-<h1>Cracòvia.</h1>
-<div class="ticket">
-  <div class="route"><div><b>BCN</b><small>BARCELONA<br>06:00</small></div><span class="arrow">&rarr;</span><div style="text-align:right"><b>KRK</b><small>CRACÒVIA<br>08:55</small></div></div>
-  <div class="meta"><span>Vol <b>FR3049</b></span><span>Dijous <b>11 febr. 2027</b></span></div>
-</div>
-<div class="count"><div><b>00</b><span>dies</span></div><div><b>00</b><span>hores</span></div><div><b>00</b><span>min</span></div><div><b>00</b><span>seg</span></div></div>
-<p>Fins dissabte 13. Fes la maleta.</p>`;
+    return `<div class="frame"><video src="video/billete.mp4" controls autoplay muted playsinline preload="auto" style="position:absolute;inset:0;width:100%;height:100%;background:#000"></video></div>
+<p>Toca el vídeo per veure-ho amb so i en gran.</p>`;
   }
 };
 
