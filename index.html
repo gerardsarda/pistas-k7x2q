@@ -21,7 +21,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,11vw,68px);li
 p{margin:0;color:var(--muted)}
 .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border:1px solid var(--rule)}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-img.photo{width:100%;max-height:70vh;object-fit:cover;border:1px solid var(--rule);display:block}
+img.photo{width:100%;max-width:240px;margin:0 auto;object-fit:contain;border:1px solid var(--rule);display:block}
 .pending{padding:28px;border:1px dashed var(--rule);color:var(--muted);text-align:center}
 .count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
 .count div{border:1px solid var(--rule);padding:14px 4px}
@@ -45,7 +45,7 @@ const CFG = {
   schindler: { id: 'cLgJQ8Zj3AA' },                 // Perlman + Filarmonica de Los Angeles, 3:32
   crackovia: { id: 'VBZyHDUCZp4' },                  // 3CatHumor, "Carles Puyol canta Mou, res!", 4:41
   lewandowski: { id: 'jSp0HPdj7vk' },                // FC Barcelona, 1er gol de Lewandowski, resumen 6-0 Pumas
-  foto: 'img/abrigo2.jpg',
+  foto: 'img/abrigo.png',
   salida: '2027-02-11T06:00:00+01:00',               // FR3049 jueves 11 feb, 06:00 (hora de Barcelona)
 };
 /* ============================================ */
@@ -64,7 +64,7 @@ const yt = ({id,start,end}) => {
 const pages = {
   1: () => `${head(1,'Pista 1')}<h1>Dale al play.</h1>${yt(CFG.schindler)}<p>Escucha con calma.</p>`,
   2: () => `${head(2,'Pista 2')}<h1>Esto te suena.</h1>${yt(CFG.crackovia)}`,
-  3: () => `${head(3,'Pista 3')}<h1>Abrígate.</h1><img class="photo" src="${CFG.foto}" alt="Gorro, bufanda y manoplas de invierno"><p>Va a hacer mucho frío.</p>`,
+  3: () => `${head(3,'Pista 3')}<h1>Abrígate.</h1><img class="photo" src="${CFG.foto}" alt="Mono de esquí negro"><p>Va a hacer mucho frío.</p>`,
   4: () => `${head(4,'Pista 4')}<h1>Un delantero.</h1>${yt(CFG.lewandowski)}`,
   5: () => {
     document.title = 'Tu billete';
